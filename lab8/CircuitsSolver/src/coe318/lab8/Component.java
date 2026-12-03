@@ -11,7 +11,7 @@ public class Component {
     private double value;
     
     public Component(String type, int node1, int node2, double value) {
-        this.type = type;
+        this.type = type.toUpperCase();
         this.node1 = node1;
         this.node2 = node2;
         this.value = value;
@@ -49,7 +49,10 @@ public class Component {
         this.value = value;
     }
     
-    
+    @Override
+    public String toString() {
+        return type + " " + node1 + " " + node2 + " " + value;
+    }
     
     
 }
