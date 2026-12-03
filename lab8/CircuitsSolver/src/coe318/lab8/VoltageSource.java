@@ -1,7 +1,8 @@
 package coe318.lab8;
 
 /**
- *
+ * VoltageSource object that stores the name, nodes, and value, with a modified sourceNumber in the name to track the number of sources
+ * 
  * @author Kevin L
  */
 public class VoltageSource extends Component {
@@ -12,11 +13,5 @@ public class VoltageSource extends Component {
         this.sourceNumber = sourceNumber; // tracks the index value
         
     }
-
-    public int getSourceNumber() {
-        return sourceNumber;
-    }
-    
-    
     
 }
