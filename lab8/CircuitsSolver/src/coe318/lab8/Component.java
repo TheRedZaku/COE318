@@ -42,8 +42,8 @@ public class Component {
     }
     
     /**
-     * 
-     * @return a modified toString message so that the output matches that in the lab manual
+     * a modified toString message so that the output matches that in the lab manual
+     * @return toString
      */
     @Override
     public String toString() {

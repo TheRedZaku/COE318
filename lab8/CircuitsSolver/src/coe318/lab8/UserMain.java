@@ -9,7 +9,6 @@ import java.util.InputMismatchException;
  *                 @author Kevin L  
  * 
  */
-
 public class UserMain {
 
     private static int voltageIndex = 1, resistorIndex = 1;
@@ -18,13 +17,14 @@ public class UserMain {
 
     /**
      * This is the main method where the majority of the program output is handled. 
+     * 
+     * @param args Not relevant
+     * 
      */
     
     public static void main(String[] args) { 
-       //double test = 0;
         
         boolean reloop = true; //reruns the loop until the user inputs something that can actually be read by the program
-        //boolean whatType = false;
         
         String testName; //component name
         int testNode1 = 0, testNode2 = 0;
@@ -33,7 +33,6 @@ public class UserMain {
         Scanner scanner = new Scanner(System.in);
         Validation checker = new Validation();
         ArrayList<String> inputTokens;
-        //ArrayList<Component> componentList = new ArrayList<>();
         
         System.out.println("Enter a voltage source or resistor: ");
 
@@ -62,12 +61,12 @@ public class UserMain {
                             if (testName.equalsIgnoreCase("v")) {
                                 //scanner.nextLine();
                                 componentList.add(new VoltageSource(testName, testNode1, testNode2, testValue, voltageIndex));
-                                setVoltageIndex(voltageIndex++);
+                                setVoltageIndex(++voltageIndex);
                             } else {
                                 //scanner.skip("\n");
                                 //scanner.nextLine();
                                 componentList.add(new Resistor(testName, testNode1, testNode2, testValue, resistorIndex));
-                                setResistorIndex(resistorIndex++);
+                                setResistorIndex(++resistorIndex);
                             }
                             System.out.println("Enter a component to continue:\nOr enter spice/end");
                             //arrayNumber++;
@@ -75,15 +74,13 @@ public class UserMain {
                     } 
                 }
                 
-                testNode1 = 0;
-                testNode2 = 0;
-                testValue = 0;
+                
             } catch (NodeDisconnectException nde) {
                 System.out.println(nde.getMessage());
             } catch (NotStringException nse) {    
                 System.out.println(nse.getMessage());
             } catch (IndexOutOfBoundsException io) {
-                //System.out.println("Your input is incorrect. Please try again.");
+                System.out.println("Index (number of inputs) is incorrect (should have 4). Please try again.");
             } catch (NumberFormatException nfe) {
                 System.out.println("value must be a valid double/Integer. Please try again."); //exception for nodes?
             } catch (InputMismatchException ime) {
@@ -96,7 +93,9 @@ public class UserMain {
                 System.out.println(mce.getMessage());
             }
             scanner.nextLine(); //clear out the scanner
-
+            testNode1 = 0;
+            testNode2 = 0;
+            testValue = 0;
         } while (reloop);
             
     }
@@ -104,6 +103,7 @@ public class UserMain {
     /**
      * Sets the voltageIndex number to a new value
      * 
+     * @param voltageIndex updates the current value
      */
     public static void setVoltageIndex(int voltageIndex) {
         UserMain.voltageIndex = voltageIndex;
@@ -112,6 +112,7 @@ public class UserMain {
     /**
      * Sets the resistorIndex number to a new value
      * 
+     * @param resistorIndex updates the current value
      */
     public static void setResistorIndex(int resistorIndex) {
         UserMain.resistorIndex = resistorIndex;
@@ -120,12 +121,14 @@ public class UserMain {
     /**
      * Sets the componentList ArrayList to a new value
      * 
+     * @param componentList updates the current ArrayList
      */
     public static void setComponentList(ArrayList<Component> componentList) {
         UserMain.componentList = componentList;
     }
 
     /**
+     * Returns the list of components (the ArrayList)
      * @return the componentList
      * 
      */

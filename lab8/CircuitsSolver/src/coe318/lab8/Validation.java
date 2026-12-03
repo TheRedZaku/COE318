@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class Validation {
     
     /**
-     * this method is responsible for checking if the scanner is taking in a resistor or voltage source, and not some other component/string.
+     * responsible for checking if the scanner is taking in a resistor or voltage source, and not some other component/string.
      * 
      * @param test the string that we want to test
      * 
@@ -41,7 +41,7 @@ public class Validation {
         if (test.equalsIgnoreCase("end")) {
             return 1; //1 is to end the program
         } else if (test.equalsIgnoreCase("spice")) {
-            allNodesConnected(componentList);
+            allNodesVisited(componentList);
             return -1; //-1 is spice
         } else {
             return 0; //0 is for continuing
@@ -49,7 +49,7 @@ public class Validation {
     }
     
    /**
-    * 
+    * This checks if 2 of the same nodes are on the same one (in real life this would probably explode)
     * @param node1 the first node of the component
     * @param node2 the second node of the object
     * 
@@ -62,14 +62,15 @@ public class Validation {
    }
    
    /**
-    * 
+    * checks if the nodes have all been visited from 0, 1,..n-1
     * @param componentList the list of objects currently stored
     * 
     * @throws NodeDisconnectException when the nodes currently in componentList do not all connect to form a loop
     */
-   public void allNodesConnected(ArrayList<Component> componentList) {
+   public void allNodesVisited(ArrayList<Component> componentList) {
        
        int MAX = -1;
+       ArrayList<Boolean> visitedNodes = new ArrayList<>(); //array to check if a node has been visited
        //set to -1, so that if it doesn't get updated, the program will throw an error.
        
        for (Component c : componentList) {
@@ -86,17 +87,20 @@ public class Validation {
            throw new MissingComponentException("There are no components initialized. Why don't you make one?");
        }
        
-       boolean[] connectedNodes = new boolean[MAX + 1]; // array to check if all nodes are checked
-       //must create here, since the size of the array isn't decided until the above portion is run
+       for (int i = 0; i < MAX + 1; i++) {
+           visitedNodes.add(Boolean.FALSE); 
+       }
+       
        for (Component c: componentList) {
-           connectedNodes[c.getNode1()] = true;
-           connectedNodes[c.getNode2()] = true;
+           visitedNodes.set(c.getNode1(),true);
+           visitedNodes.set(c.getNode2(), true);
        }
        
        for (int i = 0; i < MAX + 1; i++) {
-           if (!connectedNodes[i]) { //checks if all nodes are there
-                throw new NodeDisconnectException("The nodes must form a complete circuit, from 0 to " + MAX +  "(last component must connect back to 0). Please try again.");
+           if (!visitedNodes.get(i)) {
+                throw new NodeDisconnectException("The nodes must form a complete circuit, from 0 to " + MAX +  "(Missing node " + i + "). Please try again.");
            }
+
        } 
        
    }

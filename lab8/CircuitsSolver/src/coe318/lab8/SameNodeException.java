@@ -6,6 +6,10 @@ package coe318.lab8;
  */
 public class SameNodeException extends RuntimeException{
     
+    /**
+     * checks if the nodes on a component start and end at the same point
+     * @param message error message
+     */
     public SameNodeException(String message) {
         super(message);
     }

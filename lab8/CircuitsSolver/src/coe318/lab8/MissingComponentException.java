@@ -5,6 +5,11 @@ package coe318.lab8;
  * @author Kevin L
  */
 public class MissingComponentException extends RuntimeException {
+    
+    /**
+     * checks if there are no components initialized
+     * @param message error message
+     */
     public MissingComponentException(String message) {
         super(message);
     }

@@ -6,6 +6,10 @@ package coe318.lab8;
  */
 public class NotStringException extends RuntimeException {
 
+    /**
+     * Checks if the input from the scanner for the component type is a valid string
+     * @param message error message
+     */
     public NotStringException(String message) {
         super(message);
     }
